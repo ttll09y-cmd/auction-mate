@@ -1,0 +1,1641 @@
+[
+  {
+    "id": "s001",
+    "caseNumber": "샘플-2026-0001",
+    "court": "수원지방법원",
+    "address": "경기 부천시 (샘플 토지 1호)",
+    "sido": "경기",
+    "sigungu": "부천시",
+    "type": "토지",
+    "areaM2": 1192.8,
+    "appraisalPrice": 682000000,
+    "minBidPrice": 477400000,
+    "bidDate": "2027-01-18",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 661000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s002",
+    "caseNumber": "샘플-2026-0002",
+    "court": "광주지방법원",
+    "address": "광주 북구 (샘플 빌라 2호)",
+    "sido": "광주",
+    "sigungu": "북구",
+    "type": "빌라",
+    "areaM2": 71.6,
+    "builtYear": 2017,
+    "floor": 18,
+    "appraisalPrice": 289000000,
+    "minBidPrice": 202300000,
+    "bidDate": "2027-02-02",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 312000000,
+      "jeonsePrice": 158000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 75000000,
+        "hasOpposingPower": true,
+        "claimedDividend": false,
+        "expectedDividend": 0
+      },
+      "landRightUnregistered": true,
+      "illegalBuilding": true,
+      "unpaidMgmtFee": 3790000
+    },
+    "location": {
+      "elementaryDistanceM": 170,
+      "academyCount": 14,
+      "stationDistanceM": 550,
+      "stationName": "샘플선 H역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s003",
+    "caseNumber": "샘플-2026-0003",
+    "court": "서울중앙지방법원",
+    "address": "서울 송파구 (샘플 토지 3호)",
+    "sido": "서울",
+    "sigungu": "송파구",
+    "type": "토지",
+    "areaM2": 1333.1,
+    "appraisalPrice": 1915000000,
+    "minBidPrice": 980500000,
+    "bidDate": "2027-01-15",
+    "failedCount": 3,
+    "isResale": false,
+    "isRegulatedArea": true,
+    "market": {
+      "salePrice": 1863000000,
+      "source": "sample"
+    },
+    "rights": {
+      "statutorySuperficies": true
+    },
+    "location": {
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s004",
+    "caseNumber": "샘플-2026-0004",
+    "court": "춘천지방법원",
+    "address": "강원 춘천시 (샘플 오피스텔 4호)",
+    "sido": "강원",
+    "sigungu": "춘천시",
+    "type": "오피스텔",
+    "areaM2": 27.6,
+    "builtYear": 2016,
+    "floor": 7,
+    "appraisalPrice": 39000000,
+    "minBidPrice": 19100000,
+    "bidDate": "2027-03-05",
+    "failedCount": 2,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 41000000,
+      "jeonsePrice": 21000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 1220,
+      "academyCount": 29,
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s005",
+    "caseNumber": "샘플-2026-0005",
+    "court": "제주지방법원",
+    "address": "제주 서귀포시 (샘플 토지 5호)",
+    "sido": "제주",
+    "sigungu": "서귀포시",
+    "type": "토지",
+    "areaM2": 908.7,
+    "appraisalPrice": 236000000,
+    "minBidPrice": 165200000,
+    "bidDate": "2027-01-11",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 254000000,
+      "source": "sample"
+    },
+    "rights": {
+      "lien": true
+    },
+    "location": {
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s006",
+    "caseNumber": "샘플-2026-0006",
+    "court": "광주지방법원",
+    "address": "광주 북구 (샘플 아파트 6호)",
+    "sido": "광주",
+    "sigungu": "북구",
+    "type": "아파트",
+    "areaM2": 126.1,
+    "builtYear": 2019,
+    "floor": 6,
+    "appraisalPrice": 406000000,
+    "minBidPrice": 406000000,
+    "bidDate": "2027-02-19",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 422000000,
+      "jeonsePrice": 279000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 151000000,
+        "hasOpposingPower": true,
+        "claimedDividend": false,
+        "expectedDividend": 0
+      },
+      "unpaidMgmtFee": 4680000
+    },
+    "location": {
+      "elementaryDistanceM": 1090,
+      "academyCount": 0,
+      "stationDistanceM": 1300,
+      "stationName": "샘플선 H역",
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 283
+    },
+    "isSample": true
+  },
+  {
+    "id": "s007",
+    "caseNumber": "샘플-2026-0007",
+    "court": "서울중앙지방법원",
+    "address": "서울 양천구 (샘플 토지 7호)",
+    "sido": "서울",
+    "sigungu": "양천구",
+    "type": "토지",
+    "areaM2": 1487.9,
+    "appraisalPrice": 1476000000,
+    "minBidPrice": 1476000000,
+    "bidDate": "2027-01-12",
+    "failedCount": 0,
+    "isResale": true,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 1470000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 403000000,
+        "hasOpposingPower": true,
+        "claimedDividend": false,
+        "expectedDividend": 0
+      },
+      "statutorySuperficies": true
+    },
+    "location": {
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s008",
+    "caseNumber": "샘플-2026-0008",
+    "court": "수원지방법원",
+    "address": "경기 고양시 일산동구 (샘플 상가 8호)",
+    "sido": "경기",
+    "sigungu": "고양시 일산동구",
+    "type": "상가",
+    "areaM2": 92,
+    "builtYear": 2006,
+    "appraisalPrice": 852000000,
+    "minBidPrice": 852000000,
+    "bidDate": "2027-02-14",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 844000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 230000000,
+        "hasOpposingPower": true,
+        "claimedDividend": true,
+        "expectedDividend": 230000000
+      },
+      "lien": true
+    },
+    "location": {
+      "elementaryDistanceM": 220,
+      "academyCount": 18,
+      "stationDistanceM": 1170,
+      "stationName": "샘플선 C역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s009",
+    "caseNumber": "샘플-2026-0009",
+    "court": "제주지방법원",
+    "address": "제주 서귀포시 (샘플 아파트 9호)",
+    "sido": "제주",
+    "sigungu": "서귀포시",
+    "type": "아파트",
+    "areaM2": 70,
+    "builtYear": 1998,
+    "floor": 12,
+    "appraisalPrice": 344000000,
+    "minBidPrice": 344000000,
+    "bidDate": "2027-01-28",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 372000000,
+      "jeonsePrice": 252000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 910,
+      "academyCount": 11,
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 213
+    },
+    "isSample": true
+  },
+  {
+    "id": "s010",
+    "caseNumber": "샘플-2026-0010",
+    "court": "제주지방법원",
+    "address": "제주 제주시 (샘플 아파트 10호)",
+    "sido": "제주",
+    "sigungu": "제주시",
+    "type": "아파트",
+    "areaM2": 91.4,
+    "builtYear": 2020,
+    "floor": 12,
+    "appraisalPrice": 392000000,
+    "minBidPrice": 274400000,
+    "bidDate": "2027-01-30",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 398000000,
+      "jeonsePrice": 190000000,
+      "source": "sample"
+    },
+    "rights": {
+      "lien": true
+    },
+    "location": {
+      "elementaryDistanceM": 1030,
+      "academyCount": 14,
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 264
+    },
+    "isSample": true
+  },
+  {
+    "id": "s011",
+    "caseNumber": "샘플-2026-0011",
+    "court": "수원지방법원",
+    "address": "경기 수원시 영통구 (샘플 토지 11호)",
+    "sido": "경기",
+    "sigungu": "수원시 영통구",
+    "type": "토지",
+    "areaM2": 600.3,
+    "appraisalPrice": 410000000,
+    "minBidPrice": 200900000,
+    "bidDate": "2027-03-02",
+    "failedCount": 2,
+    "isResale": true,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 379000000,
+      "source": "sample"
+    },
+    "rights": {
+      "shareAuction": true
+    },
+    "location": {
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s012",
+    "caseNumber": "샘플-2026-0012",
+    "court": "인천지방법원",
+    "address": "인천 부평구 (샘플 오피스텔 12호)",
+    "sido": "인천",
+    "sigungu": "부평구",
+    "type": "오피스텔",
+    "areaM2": 59.1,
+    "builtYear": 2011,
+    "floor": 4,
+    "appraisalPrice": 375000000,
+    "minBidPrice": 90000000,
+    "bidDate": "2027-03-21",
+    "failedCount": 4,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 417000000,
+      "jeonsePrice": 277000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorProvisionalDisposition": true
+    },
+    "location": {
+      "elementaryDistanceM": 1140,
+      "academyCount": 27,
+      "stationDistanceM": 1230,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s013",
+    "caseNumber": "샘플-2026-0013",
+    "court": "서울중앙지방법원",
+    "address": "서울 강남구 (샘플 빌라 13호)",
+    "sido": "서울",
+    "sigungu": "강남구",
+    "type": "빌라",
+    "areaM2": 66.1,
+    "builtYear": 1985,
+    "floor": 14,
+    "appraisalPrice": 1171000000,
+    "minBidPrice": 749400000,
+    "bidDate": "2027-03-24",
+    "failedCount": 2,
+    "isResale": false,
+    "isRegulatedArea": true,
+    "market": {
+      "salePrice": 1095000000,
+      "jeonsePrice": 842000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 380,
+      "academyCount": 44,
+      "stationDistanceM": 830,
+      "stationName": "샘플선 A역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s014",
+    "caseNumber": "샘플-2026-0014",
+    "court": "부산지방법원",
+    "address": "부산 동래구 (샘플 오피스텔 14호)",
+    "sido": "부산",
+    "sigungu": "동래구",
+    "type": "오피스텔",
+    "areaM2": 45.6,
+    "builtYear": 1995,
+    "floor": 17,
+    "appraisalPrice": 219000000,
+    "minBidPrice": 107300000,
+    "bidDate": "2027-02-04",
+    "failedCount": 2,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 209000000,
+      "jeonsePrice": 155000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 1250,
+      "academyCount": 28,
+      "stationDistanceM": 1560,
+      "stationName": "샘플선 E역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s015",
+    "caseNumber": "샘플-2026-0015",
+    "court": "대구지방법원",
+    "address": "대구 달서구 (샘플 아파트 15호)",
+    "sido": "대구",
+    "sigungu": "달서구",
+    "type": "아파트",
+    "areaM2": 88.6,
+    "builtYear": 2002,
+    "floor": 7,
+    "appraisalPrice": 401000000,
+    "minBidPrice": 280700000,
+    "bidDate": "2027-01-06",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 415000000,
+      "jeonsePrice": 250000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 155000000,
+        "hasOpposingPower": true,
+        "claimedDividend": true,
+        "expectedDividend": 78000000
+      }
+    },
+    "location": {
+      "elementaryDistanceM": 1520,
+      "academyCount": 27,
+      "stationDistanceM": 420,
+      "stationName": "샘플선 F역",
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 225
+    },
+    "isSample": true
+  },
+  {
+    "id": "s016",
+    "caseNumber": "샘플-2026-0016",
+    "court": "서울중앙지방법원",
+    "address": "서울 송파구 (샘플 단독주택 16호)",
+    "sido": "서울",
+    "sigungu": "송파구",
+    "type": "단독주택",
+    "areaM2": 105,
+    "builtYear": 2016,
+    "appraisalPrice": 919000000,
+    "minBidPrice": 470500000,
+    "bidDate": "2027-03-03",
+    "failedCount": 3,
+    "isResale": false,
+    "isRegulatedArea": true,
+    "market": {
+      "salePrice": 902000000,
+      "jeonsePrice": 644000000,
+      "source": "sample"
+    },
+    "rights": {
+      "statutorySuperficies": true,
+      "unpaidMgmtFee": 4460000,
+      "occupantUnknown": true
+    },
+    "location": {
+      "elementaryDistanceM": 530,
+      "academyCount": 19,
+      "stationDistanceM": 800,
+      "stationName": "샘플선 A역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s017",
+    "caseNumber": "샘플-2026-0017",
+    "court": "부산지방법원",
+    "address": "부산 동래구 (샘플 빌라 17호)",
+    "sido": "부산",
+    "sigungu": "동래구",
+    "type": "빌라",
+    "areaM2": 77.9,
+    "builtYear": 2010,
+    "floor": 11,
+    "appraisalPrice": 183000000,
+    "minBidPrice": 183000000,
+    "bidDate": "2027-01-16",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 200000000,
+      "jeonsePrice": 100000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 49000000,
+        "hasOpposingPower": false,
+        "claimedDividend": false,
+        "expectedDividend": 0
+      },
+      "unpaidMgmtFee": 10450000
+    },
+    "location": {
+      "elementaryDistanceM": 1150,
+      "academyCount": 21,
+      "stationDistanceM": 500,
+      "stationName": "샘플선 E역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s018",
+    "caseNumber": "샘플-2026-0018",
+    "court": "부산지방법원",
+    "address": "부산 수영구 (샘플 단독주택 18호)",
+    "sido": "부산",
+    "sigungu": "수영구",
+    "type": "단독주택",
+    "areaM2": 100.4,
+    "builtYear": 2018,
+    "appraisalPrice": 534000000,
+    "minBidPrice": 534000000,
+    "bidDate": "2027-03-22",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 511000000,
+      "jeonsePrice": 270000000,
+      "source": "sample"
+    },
+    "rights": {
+      "lien": true,
+      "statutorySuperficies": true,
+      "unpaidMgmtFee": 6550000
+    },
+    "location": {
+      "elementaryDistanceM": 1180,
+      "academyCount": 21,
+      "stationDistanceM": 340,
+      "stationName": "샘플선 E역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s019",
+    "caseNumber": "샘플-2026-0019",
+    "court": "수원지방법원",
+    "address": "경기 고양시 일산동구 (샘플 단독주택 19호)",
+    "sido": "경기",
+    "sigungu": "고양시 일산동구",
+    "type": "단독주택",
+    "areaM2": 104.9,
+    "builtYear": 1985,
+    "appraisalPrice": 638000000,
+    "minBidPrice": 153200000,
+    "bidDate": "2027-01-31",
+    "failedCount": 4,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 587000000,
+      "jeonsePrice": 295000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 510,
+      "academyCount": 5,
+      "stationDistanceM": 1810,
+      "stationName": "샘플선 C역",
+      "inRedevelopmentZone": true
+    },
+    "isSample": true
+  },
+  {
+    "id": "s020",
+    "caseNumber": "샘플-2026-0020",
+    "court": "부산지방법원",
+    "address": "부산 해운대구 (샘플 아파트 20호)",
+    "sido": "부산",
+    "sigungu": "해운대구",
+    "type": "아파트",
+    "areaM2": 100.6,
+    "builtYear": 2004,
+    "floor": 13,
+    "appraisalPrice": 444000000,
+    "minBidPrice": 217600000,
+    "bidDate": "2027-02-12",
+    "failedCount": 2,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 476000000,
+      "jeonsePrice": 222000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 103000000,
+        "hasOpposingPower": false,
+        "claimedDividend": true,
+        "expectedDividend": 103000000
+      }
+    },
+    "location": {
+      "elementaryDistanceM": 760,
+      "academyCount": 9,
+      "stationDistanceM": 290,
+      "stationName": "샘플선 E역",
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 236
+    },
+    "isSample": true
+  },
+  {
+    "id": "s021",
+    "caseNumber": "샘플-2026-0021",
+    "court": "제주지방법원",
+    "address": "제주 서귀포시 (샘플 아파트 21호)",
+    "sido": "제주",
+    "sigungu": "서귀포시",
+    "type": "아파트",
+    "areaM2": 90.4,
+    "builtYear": 1993,
+    "floor": 5,
+    "appraisalPrice": 471000000,
+    "minBidPrice": 329700000,
+    "bidDate": "2027-03-18",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 480000000,
+      "jeonsePrice": 257000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 120000000,
+        "hasOpposingPower": true,
+        "claimedDividend": true,
+        "expectedDividend": 60000000
+      },
+      "unpaidMgmtFee": 9130000,
+      "occupantUnknown": true
+    },
+    "location": {
+      "elementaryDistanceM": 350,
+      "academyCount": 9,
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 252
+    },
+    "isSample": true
+  },
+  {
+    "id": "s022",
+    "caseNumber": "샘플-2026-0022",
+    "court": "인천지방법원",
+    "address": "인천 남동구 (샘플 오피스텔 22호)",
+    "sido": "인천",
+    "sigungu": "남동구",
+    "type": "오피스텔",
+    "areaM2": 26.6,
+    "builtYear": 2017,
+    "floor": 8,
+    "appraisalPrice": 76000000,
+    "minBidPrice": 53200000,
+    "bidDate": "2027-01-28",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 82000000,
+      "jeonsePrice": 62000000,
+      "source": "sample"
+    },
+    "rights": {
+      "shareAuction": true
+    },
+    "location": {
+      "elementaryDistanceM": 240,
+      "academyCount": 12,
+      "stationDistanceM": 1880,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s023",
+    "caseNumber": "샘플-2026-0023",
+    "court": "대전지방법원",
+    "address": "대전 유성구 (샘플 오피스텔 23호)",
+    "sido": "대전",
+    "sigungu": "유성구",
+    "type": "오피스텔",
+    "areaM2": 25.4,
+    "builtYear": 2019,
+    "floor": 10,
+    "appraisalPrice": 111000000,
+    "minBidPrice": 77700000,
+    "bidDate": "2027-02-16",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 115000000,
+      "jeonsePrice": 69000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 37000000,
+        "hasOpposingPower": false,
+        "claimedDividend": true,
+        "expectedDividend": 37000000
+      },
+      "unpaidMgmtFee": 11100000
+    },
+    "location": {
+      "elementaryDistanceM": 740,
+      "academyCount": 25,
+      "stationDistanceM": 400,
+      "stationName": "샘플선 G역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s024",
+    "caseNumber": "샘플-2026-0024",
+    "court": "인천지방법원",
+    "address": "인천 부평구 (샘플 빌라 24호)",
+    "sido": "인천",
+    "sigungu": "부평구",
+    "type": "빌라",
+    "areaM2": 55.4,
+    "builtYear": 1992,
+    "floor": 1,
+    "appraisalPrice": 147000000,
+    "minBidPrice": 147000000,
+    "bidDate": "2027-02-14",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 141000000,
+      "jeonsePrice": 92000000,
+      "source": "sample"
+    },
+    "rights": {
+      "illegalBuilding": true
+    },
+    "location": {
+      "elementaryDistanceM": 530,
+      "academyCount": 2,
+      "stationDistanceM": 1000,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": true
+    },
+    "isSample": true
+  },
+  {
+    "id": "s025",
+    "caseNumber": "샘플-2026-0025",
+    "court": "인천지방법원",
+    "address": "인천 남동구 (샘플 빌라 25호)",
+    "sido": "인천",
+    "sigungu": "남동구",
+    "type": "빌라",
+    "areaM2": 64.3,
+    "builtYear": 2017,
+    "floor": 2,
+    "appraisalPrice": 235000000,
+    "minBidPrice": 164500000,
+    "bidDate": "2027-01-06",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 235000000,
+      "jeonsePrice": 144000000,
+      "source": "sample"
+    },
+    "rights": {
+      "shareAuction": true,
+      "unpaidMgmtFee": 11630000
+    },
+    "location": {
+      "elementaryDistanceM": 950,
+      "academyCount": 19,
+      "stationDistanceM": 1760,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s026",
+    "caseNumber": "샘플-2026-0026",
+    "court": "서울중앙지방법원",
+    "address": "서울 노원구 (샘플 빌라 26호)",
+    "sido": "서울",
+    "sigungu": "노원구",
+    "type": "빌라",
+    "areaM2": 50.8,
+    "builtYear": 1990,
+    "floor": 10,
+    "appraisalPrice": 1076000000,
+    "minBidPrice": 688600000,
+    "bidDate": "2027-03-03",
+    "failedCount": 2,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 1066000000,
+      "jeonsePrice": 693000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 1030,
+      "academyCount": 30,
+      "stationDistanceM": 1290,
+      "stationName": "샘플선 A역",
+      "inRedevelopmentZone": true
+    },
+    "isSample": true
+  },
+  {
+    "id": "s027",
+    "caseNumber": "샘플-2026-0027",
+    "court": "제주지방법원",
+    "address": "제주 제주시 (샘플 오피스텔 27호)",
+    "sido": "제주",
+    "sigungu": "제주시",
+    "type": "오피스텔",
+    "areaM2": 38.3,
+    "builtYear": 2005,
+    "floor": 12,
+    "appraisalPrice": 195000000,
+    "minBidPrice": 95500000,
+    "bidDate": "2027-02-19",
+    "failedCount": 2,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 203000000,
+      "jeonsePrice": 156000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 77000000,
+        "hasOpposingPower": true,
+        "claimedDividend": true,
+        "expectedDividend": 77000000
+      },
+      "unpaidMgmtFee": 3890000
+    },
+    "location": {
+      "elementaryDistanceM": 1010,
+      "academyCount": 22,
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s028",
+    "caseNumber": "샘플-2026-0028",
+    "court": "인천지방법원",
+    "address": "인천 남동구 (샘플 상가 28호)",
+    "sido": "인천",
+    "sigungu": "남동구",
+    "type": "상가",
+    "areaM2": 58.6,
+    "builtYear": 2017,
+    "appraisalPrice": 119000000,
+    "minBidPrice": 119000000,
+    "bidDate": "2027-02-11",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 133000000,
+      "source": "sample"
+    },
+    "rights": {
+      "occupantUnknown": true
+    },
+    "location": {
+      "elementaryDistanceM": 1320,
+      "academyCount": 2,
+      "stationDistanceM": 220,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s029",
+    "caseNumber": "샘플-2026-0029",
+    "court": "대전지방법원",
+    "address": "대전 서구 (샘플 아파트 29호)",
+    "sido": "대전",
+    "sigungu": "서구",
+    "type": "아파트",
+    "areaM2": 74,
+    "builtYear": 1990,
+    "floor": 3,
+    "appraisalPrice": 268000000,
+    "minBidPrice": 187600000,
+    "bidDate": "2027-02-07",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 290000000,
+      "jeonsePrice": 200000000,
+      "source": "sample"
+    },
+    "rights": {
+      "unpaidMgmtFee": 760000
+    },
+    "location": {
+      "elementaryDistanceM": 960,
+      "academyCount": 9,
+      "stationDistanceM": 1850,
+      "stationName": "샘플선 G역",
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 293
+    },
+    "isSample": true
+  },
+  {
+    "id": "s030",
+    "caseNumber": "샘플-2026-0030",
+    "court": "인천지방법원",
+    "address": "인천 남동구 (샘플 빌라 30호)",
+    "sido": "인천",
+    "sigungu": "남동구",
+    "type": "빌라",
+    "areaM2": 45.1,
+    "builtYear": 2001,
+    "floor": 18,
+    "appraisalPrice": 162000000,
+    "minBidPrice": 55600000,
+    "bidDate": "2027-03-21",
+    "failedCount": 3,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 152000000,
+      "jeonsePrice": 121000000,
+      "source": "sample"
+    },
+    "rights": {
+      "illegalBuilding": true
+    },
+    "location": {
+      "elementaryDistanceM": 1570,
+      "academyCount": 0,
+      "stationDistanceM": 480,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s031",
+    "caseNumber": "샘플-2026-0031",
+    "court": "대구지방법원",
+    "address": "대구 수성구 (샘플 아파트 31호)",
+    "sido": "대구",
+    "sigungu": "수성구",
+    "type": "아파트",
+    "areaM2": 69,
+    "builtYear": 1988,
+    "floor": 11,
+    "appraisalPrice": 321000000,
+    "minBidPrice": 321000000,
+    "bidDate": "2027-01-06",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 310000000,
+      "jeonsePrice": 202000000,
+      "source": "sample"
+    },
+    "rights": {
+      "occupantUnknown": true
+    },
+    "location": {
+      "elementaryDistanceM": 1240,
+      "academyCount": 21,
+      "stationDistanceM": 1030,
+      "stationName": "샘플선 F역",
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 225
+    },
+    "isSample": true
+  },
+  {
+    "id": "s032",
+    "caseNumber": "샘플-2026-0032",
+    "court": "인천지방법원",
+    "address": "인천 연수구 (샘플 오피스텔 32호)",
+    "sido": "인천",
+    "sigungu": "연수구",
+    "type": "오피스텔",
+    "areaM2": 28.7,
+    "builtYear": 2002,
+    "floor": 20,
+    "appraisalPrice": 128000000,
+    "minBidPrice": 128000000,
+    "bidDate": "2027-03-15",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 129000000,
+      "jeonsePrice": 73000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 64000000,
+        "hasOpposingPower": true,
+        "claimedDividend": false,
+        "expectedDividend": 0
+      }
+    },
+    "location": {
+      "elementaryDistanceM": 1500,
+      "academyCount": 7,
+      "stationDistanceM": 1660,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s033",
+    "caseNumber": "샘플-2026-0033",
+    "court": "대전지방법원",
+    "address": "대전 유성구 (샘플 단독주택 33호)",
+    "sido": "대전",
+    "sigungu": "유성구",
+    "type": "단독주택",
+    "areaM2": 191.5,
+    "builtYear": 1986,
+    "appraisalPrice": 346000000,
+    "minBidPrice": 118700000,
+    "bidDate": "2027-03-18",
+    "failedCount": 3,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 334000000,
+      "jeonsePrice": 262000000,
+      "source": "sample"
+    },
+    "rights": {
+      "unpaidMgmtFee": 13590000
+    },
+    "location": {
+      "elementaryDistanceM": 1290,
+      "academyCount": 9,
+      "stationDistanceM": 1700,
+      "stationName": "샘플선 G역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s034",
+    "caseNumber": "샘플-2026-0034",
+    "court": "제주지방법원",
+    "address": "제주 제주시 (샘플 상가 34호)",
+    "sido": "제주",
+    "sigungu": "제주시",
+    "type": "상가",
+    "areaM2": 105.8,
+    "builtYear": 2019,
+    "appraisalPrice": 446000000,
+    "minBidPrice": 218500000,
+    "bidDate": "2027-03-11",
+    "failedCount": 2,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 480000000,
+      "source": "sample"
+    },
+    "rights": {
+      "shareAuction": true
+    },
+    "location": {
+      "elementaryDistanceM": 200,
+      "academyCount": 5,
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s035",
+    "caseNumber": "샘플-2026-0035",
+    "court": "인천지방법원",
+    "address": "인천 부평구 (샘플 빌라 35호)",
+    "sido": "인천",
+    "sigungu": "부평구",
+    "type": "빌라",
+    "areaM2": 46.9,
+    "builtYear": 2013,
+    "floor": 12,
+    "appraisalPrice": 150000000,
+    "minBidPrice": 36000000,
+    "bidDate": "2027-03-19",
+    "failedCount": 4,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 147000000,
+      "jeonsePrice": 91000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 650,
+      "academyCount": 26,
+      "stationDistanceM": 1740,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s036",
+    "caseNumber": "샘플-2026-0036",
+    "court": "광주지방법원",
+    "address": "광주 북구 (샘플 아파트 36호)",
+    "sido": "광주",
+    "sigungu": "북구",
+    "type": "아파트",
+    "areaM2": 71.1,
+    "builtYear": 2005,
+    "floor": 5,
+    "appraisalPrice": 199000000,
+    "minBidPrice": 47800000,
+    "bidDate": "2027-02-21",
+    "failedCount": 4,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 195000000,
+      "jeonsePrice": 138000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 970,
+      "academyCount": 24,
+      "stationDistanceM": 1770,
+      "stationName": "샘플선 H역",
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 254
+    },
+    "isSample": true
+  },
+  {
+    "id": "s037",
+    "caseNumber": "샘플-2026-0037",
+    "court": "인천지방법원",
+    "address": "인천 남동구 (샘플 오피스텔 37호)",
+    "sido": "인천",
+    "sigungu": "남동구",
+    "type": "오피스텔",
+    "areaM2": 39.6,
+    "builtYear": 2018,
+    "floor": 11,
+    "appraisalPrice": 286000000,
+    "minBidPrice": 286000000,
+    "bidDate": "2027-03-12",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 279000000,
+      "jeonsePrice": 143000000,
+      "source": "sample"
+    },
+    "rights": {
+      "lien": true
+    },
+    "location": {
+      "elementaryDistanceM": 1460,
+      "academyCount": 12,
+      "stationDistanceM": 1990,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s038",
+    "caseNumber": "샘플-2026-0038",
+    "court": "부산지방법원",
+    "address": "부산 수영구 (샘플 빌라 38호)",
+    "sido": "부산",
+    "sigungu": "수영구",
+    "type": "빌라",
+    "areaM2": 46.6,
+    "builtYear": 2005,
+    "floor": 9,
+    "appraisalPrice": 146000000,
+    "minBidPrice": 102200000,
+    "bidDate": "2027-03-12",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 161000000,
+      "jeonsePrice": 104000000,
+      "source": "sample"
+    },
+    "rights": {
+      "illegalBuilding": true
+    },
+    "location": {
+      "elementaryDistanceM": 1380,
+      "academyCount": 3,
+      "stationDistanceM": 1010,
+      "stationName": "샘플선 E역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s039",
+    "caseNumber": "샘플-2026-0039",
+    "court": "대전지방법원",
+    "address": "대전 서구 (샘플 아파트 39호)",
+    "sido": "대전",
+    "sigungu": "서구",
+    "type": "아파트",
+    "areaM2": 63.3,
+    "builtYear": 2008,
+    "floor": 20,
+    "appraisalPrice": 213000000,
+    "minBidPrice": 149100000,
+    "bidDate": "2027-02-19",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 235000000,
+      "jeonsePrice": 114000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 490,
+      "academyCount": 1,
+      "stationDistanceM": 1200,
+      "stationName": "샘플선 G역",
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 177
+    },
+    "isSample": true
+  },
+  {
+    "id": "s040",
+    "caseNumber": "샘플-2026-0040",
+    "court": "인천지방법원",
+    "address": "인천 연수구 (샘플 오피스텔 40호)",
+    "sido": "인천",
+    "sigungu": "연수구",
+    "type": "오피스텔",
+    "areaM2": 22.4,
+    "builtYear": 2013,
+    "floor": 7,
+    "appraisalPrice": 140000000,
+    "minBidPrice": 33600000,
+    "bidDate": "2027-03-24",
+    "failedCount": 4,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 141000000,
+      "jeonsePrice": 102000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 1260,
+      "academyCount": 21,
+      "stationDistanceM": 680,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s041",
+    "caseNumber": "샘플-2026-0041",
+    "court": "서울중앙지방법원",
+    "address": "서울 송파구 (샘플 오피스텔 41호)",
+    "sido": "서울",
+    "sigungu": "송파구",
+    "type": "오피스텔",
+    "areaM2": 42.2,
+    "builtYear": 2004,
+    "floor": 13,
+    "appraisalPrice": 1219000000,
+    "minBidPrice": 624100000,
+    "bidDate": "2027-02-01",
+    "failedCount": 3,
+    "isResale": false,
+    "isRegulatedArea": true,
+    "market": {
+      "salePrice": 1344000000,
+      "jeonsePrice": 884000000,
+      "source": "sample"
+    },
+    "rights": {
+      "unpaidMgmtFee": 560000
+    },
+    "location": {
+      "elementaryDistanceM": 1310,
+      "academyCount": 38,
+      "stationDistanceM": 870,
+      "stationName": "샘플선 A역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s042",
+    "caseNumber": "샘플-2026-0042",
+    "court": "춘천지방법원",
+    "address": "강원 춘천시 (샘플 오피스텔 42호)",
+    "sido": "강원",
+    "sigungu": "춘천시",
+    "type": "오피스텔",
+    "areaM2": 31.3,
+    "builtYear": 2019,
+    "floor": 9,
+    "appraisalPrice": 92000000,
+    "minBidPrice": 64400000,
+    "bidDate": "2027-02-19",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 98000000,
+      "jeonsePrice": 54000000,
+      "source": "sample"
+    },
+    "rights": {
+      "shareAuction": true,
+      "occupantUnknown": true
+    },
+    "location": {
+      "elementaryDistanceM": 330,
+      "academyCount": 21,
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s043",
+    "caseNumber": "샘플-2026-0043",
+    "court": "대전지방법원",
+    "address": "대전 유성구 (샘플 단독주택 43호)",
+    "sido": "대전",
+    "sigungu": "유성구",
+    "type": "단독주택",
+    "areaM2": 149.5,
+    "builtYear": 1993,
+    "appraisalPrice": 270000000,
+    "minBidPrice": 132300000,
+    "bidDate": "2027-01-31",
+    "failedCount": 2,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 258000000,
+      "jeonsePrice": 163000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 118000000,
+        "hasOpposingPower": true,
+        "claimedDividend": true,
+        "expectedDividend": 118000000
+      },
+      "statutorySuperficies": true
+    },
+    "location": {
+      "elementaryDistanceM": 1350,
+      "academyCount": 12,
+      "stationDistanceM": 230,
+      "stationName": "샘플선 G역",
+      "inRedevelopmentZone": true
+    },
+    "isSample": true
+  },
+  {
+    "id": "s044",
+    "caseNumber": "샘플-2026-0044",
+    "court": "제주지방법원",
+    "address": "제주 제주시 (샘플 아파트 44호)",
+    "sido": "제주",
+    "sigungu": "제주시",
+    "type": "아파트",
+    "areaM2": 105.6,
+    "builtYear": 1993,
+    "floor": 20,
+    "appraisalPrice": 273000000,
+    "minBidPrice": 273000000,
+    "bidDate": "2027-02-03",
+    "failedCount": 0,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 270000000,
+      "jeonsePrice": 123000000,
+      "source": "sample"
+    },
+    "rights": {
+      "lien": true
+    },
+    "location": {
+      "elementaryDistanceM": 1100,
+      "academyCount": 19,
+      "inRedevelopmentZone": true,
+      "floorAreaRatio": 181
+    },
+    "isSample": true
+  },
+  {
+    "id": "s045",
+    "caseNumber": "샘플-2026-0045",
+    "court": "인천지방법원",
+    "address": "인천 연수구 (샘플 상가 45호)",
+    "sido": "인천",
+    "sigungu": "연수구",
+    "type": "상가",
+    "areaM2": 50.4,
+    "builtYear": 2011,
+    "appraisalPrice": 205000000,
+    "minBidPrice": 143500000,
+    "bidDate": "2027-03-02",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 220000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 960,
+      "academyCount": 21,
+      "stationDistanceM": 1860,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s046",
+    "caseNumber": "샘플-2026-0046",
+    "court": "인천지방법원",
+    "address": "인천 부평구 (샘플 아파트 46호)",
+    "sido": "인천",
+    "sigungu": "부평구",
+    "type": "아파트",
+    "areaM2": 102.6,
+    "builtYear": 1992,
+    "floor": 20,
+    "appraisalPrice": 297000000,
+    "minBidPrice": 207900000,
+    "bidDate": "2027-03-01",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 294000000,
+      "jeonsePrice": 186000000,
+      "source": "sample"
+    },
+    "rights": {},
+    "location": {
+      "elementaryDistanceM": 870,
+      "academyCount": 4,
+      "stationDistanceM": 460,
+      "stationName": "샘플선 D역",
+      "inRedevelopmentZone": false,
+      "floorAreaRatio": 188
+    },
+    "isSample": true
+  },
+  {
+    "id": "s047",
+    "caseNumber": "샘플-2026-0047",
+    "court": "수원지방법원",
+    "address": "경기 부천시 (샘플 단독주택 47호)",
+    "sido": "경기",
+    "sigungu": "부천시",
+    "type": "단독주택",
+    "areaM2": 94.3,
+    "builtYear": 2010,
+    "appraisalPrice": 581000000,
+    "minBidPrice": 406700000,
+    "bidDate": "2027-03-09",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 555000000,
+      "jeonsePrice": 311000000,
+      "source": "sample"
+    },
+    "rights": {
+      "seniorTenant": {
+        "deposit": 192000000,
+        "hasOpposingPower": true,
+        "claimedDividend": false,
+        "expectedDividend": 0
+      },
+      "unpaidMgmtFee": 4410000
+    },
+    "location": {
+      "elementaryDistanceM": 380,
+      "academyCount": 19,
+      "stationDistanceM": 760,
+      "stationName": "샘플선 C역",
+      "inRedevelopmentZone": false
+    },
+    "isSample": true
+  },
+  {
+    "id": "s048",
+    "caseNumber": "샘플-2026-0048",
+    "court": "수원지방법원",
+    "address": "경기 성남시 분당구 (샘플 아파트 48호)",
+    "sido": "경기",
+    "sigungu": "성남시 분당구",
+    "type": "아파트",
+    "areaM2": 125.3,
+    "builtYear": 1992,
+    "floor": 10,
+    "appraisalPrice": 1443000000,
+    "minBidPrice": 1010100000,
+    "bidDate": "2027-01-23",
+    "failedCount": 1,
+    "isResale": false,
+    "isRegulatedArea": false,
+    "market": {
+      "salePrice": 1440000000,
+      "jeonsePrice": 822000000,
+      "source": "sample"
+    },
+    "rights": {
+      "lien": true,
+      "shareAuction": true
+    },
+    "location": {
+      "elementaryDistanceM": 1140,
+      "academyCount": 16,
+      "stationDistanceM": 1640,
+      "stationName": "샘플선 C역",
+      "inRedevelopmentZone": true,
+      "floorAreaRatio": 290
+    },
+    "isSample": true
+  }
+]
