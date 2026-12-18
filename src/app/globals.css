@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 디자인 토큰: docs/DESIGN.md */
+@theme {
+  --color-brand-900: #0f1f3d;
+  --color-brand-700: #1e3a8a;
+  --color-brand-600: #2747a8;
+  --color-brand-100: #dde5f7;
+  --color-brand-50: #eef2fb;
+  --color-canvas: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-line: #e3e7ef;
+  --color-ink: #111827;
+  --color-ink-muted: #5b6475;
+  --color-risk-low: #0f8a5f;
+  --color-risk-low-bg: #e6f6ef;
+  --color-risk-mid: #b26b00;
+  --color-risk-mid-bg: #fff4e0;
+  --color-risk-high: #c0352b;
+  --color-risk-high-bg: #fdecea;
+  --color-accent: #2563eb;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
 }

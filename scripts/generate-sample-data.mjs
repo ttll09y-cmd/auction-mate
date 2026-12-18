@@ -37,7 +37,7 @@ for (let i = 1; i <= 48; i++) {
   const sizeMul = t.type === "토지" ? area / 600 : area / ((t.area[0] + t.area[1]) / 2);
   const appraisal = roundTo(t.base * r.priceMul * sizeMul * between(0.6, 1.9), 1_000_000);
   const failedCount = pick([0, 0, 1, 1, 1, 2, 2, 3, 4]);
-  const minBid = roundTo(appraisal * Math.pow(r.sido === "서울" ? 0.8 : 0.7, failedCount), 100_000);
+  const minBid = roundTo(appraisal * Math.pow(0.8, failedCount), 100_000);
   const sale = roundTo(appraisal * between(0.92, 1.12), 1_000_000);
   const hasJeonse = !["상가", "토지"].includes(t.type);
   const builtYear = t.type === "토지" ? undefined : Math.floor(between(1985, 2022));

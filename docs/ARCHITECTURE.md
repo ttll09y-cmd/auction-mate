@@ -16,7 +16,7 @@
 │   /glossary         용어 ─┘  price-band.ts 가격대 분류               │
 │                              rules/tax-2026.ts 세율 (단일 출처)      │
 │                                                                      │
-│  lib/data  저장소(Repository) 인터페이스                             │
+│  lib/data  저장소(Repository) 인터페이스 + queries.ts ("use cache" 로 분석 결과 캐시)                             │
 │   ├─ sample-repo   (기본) data/sample-items.json                    │
 │   └─ supabase-repo (선택) env 있을 때                                │
 │  lib/sources  외부 API 어댑터 (서버 전용)                            │
