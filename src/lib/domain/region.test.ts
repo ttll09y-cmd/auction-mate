@@ -47,3 +47,14 @@ describe("suggestRegions", () => {
     expect(s.map((x) => x.value)).toEqual(["서울 강남구", "서울 강서구", "서울"]);
   });
 });
+
+import { isRegulatedArea } from "./region";
+describe("isRegulatedArea", () => {
+  it("서울 전역", () => expect(isRegulatedArea("서울특별시", "노원구")).toBe(true));
+  it("경기 분당은 규제, 일산은 아님", () => {
+    expect(isRegulatedArea("경기도", "성남시 분당구")).toBe(true);
+    expect(isRegulatedArea("경기", "고양시 일산동구")).toBe(false);
+  });
+  it("과천시", () => expect(isRegulatedArea("경기도", "과천시")).toBe(true));
+  it("부산은 아님", () => expect(isRegulatedArea("부산광역시", "해운대구")).toBe(false));
+});

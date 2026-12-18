@@ -1,3 +1,5 @@
+import { REGULATED_AREAS } from "@/lib/rules";
+
 /** 지역 검색: "강남", "서울 강남구", "부산광역시 해운대", "경기도" 같은 입력을 시·도/시·군·구와 맞춘다. */
 
 const SIDO_FULL: Record<string, string> = {
@@ -82,4 +84,14 @@ export function suggestRegions(regions: RegionLike[], query: string, limit = 8):
       return b.count - a.count || a.label.localeCompare(b.label, "ko");
     })
     .slice(0, limit);
+}
+
+
+/** 조정대상지역 여부 (시·도 약칭 + 시·군·구) */
+export function isRegulatedArea(sido: string, sigungu: string): boolean {
+  const s = normalizeSido(sido);
+  if ((REGULATED_AREAS.wholeSido as readonly string[]).includes(s)) return true;
+  const list = REGULATED_AREAS.sigungu[s] ?? [];
+  const g = sigungu.replace(/\s+/g, " ").trim();
+  return list.some((x) => g === x || g.startsWith(`${x} `));
 }

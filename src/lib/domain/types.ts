@@ -34,7 +34,8 @@ export interface MarketInfo {
   salePrice: number;
   /** 전세 시세 (원), 토지·상가는 없을 수 있음 */
   jeonsePrice?: number;
-  source: "sample" | "molit";
+  /** appraisal = 시세 정보가 없어 감정가로 대신함 */
+  source: "sample" | "molit" | "appraisal";
 }
 
 export interface LocationInfo {
@@ -70,4 +71,15 @@ export interface AuctionItem {
   rights: Rights;
   location: LocationInfo;
   isSample: boolean;
+  /** court = 법원 경매, onbid = 온비드 공매. 없으면 court */
+  source?: "court" | "onbid";
+  /** 공매: 물건명 (건물명 포함) */
+  title?: string;
+  /** 공매: 재산 유형 (압류재산, 국유재산 등) */
+  propertyKind?: string;
+  /** 권리관계(임차인·유치권 등)를 자동으로 확인하지 못함 */
+  rightsUnverified?: boolean;
+  /** 원문 상세 페이지 */
+  detailUrl?: string;
+  imageUrl?: string;
 }

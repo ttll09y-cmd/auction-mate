@@ -8,6 +8,7 @@ export default async function HomePage() {
   const items = await getAnalyzedItems();
   const lowRisk = items.filter((i) => i.analysis.risk.level === "low").length;
   const highRisk = items.filter((i) => i.analysis.risk.level === "high").length;
+  const isLive = items.some((i) => i.item.source === "onbid");
 
   return (
     <div className="space-y-6">
@@ -32,6 +33,14 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+
+      <p className={`rounded-xl px-4 py-3 text-sm ${isLive ? "bg-accent/10 text-brand-900" : "bg-slate-100 text-ink-muted"}`}>
+        {isLive ? (
+          <>📡 <b>온비드 공매 실제 물건</b>을 보여주고 있어요. 1시간마다 새로 불러와요.</>
+        ) : (
+          <>🧪 지금은 기능 시연용 <b>샘플(가상) 물건</b>이에요. 공공데이터포털 키를 연결하면 실제 공매 물건으로 바뀌어요.</>
+        )}
+      </p>
 
       <section aria-label="요약" className="grid grid-cols-3 gap-2 sm:gap-3">
         {[

@@ -20,9 +20,12 @@ export function ItemCard({ data }: { data: AnalyzedItem }) {
         <span className="rounded bg-brand-50 px-1.5 py-0.5 text-[0.7rem] font-medium text-brand-700">{item.type}</span>
         <span className="num rounded bg-slate-100 px-1.5 py-0.5 text-[0.7rem] font-semibold text-ink">{formatPyeong(item.areaM2)}</span>
         {item.isSample && <SampleBadge />}
+        {item.source === "onbid" && (
+          <span title="온비드(한국자산관리공사) 공매 물건" className="rounded bg-accent/10 px-1.5 py-0.5 text-[0.7rem] font-semibold text-accent">공매</span>
+        )}
         <span className="ml-auto text-xs text-ink-muted">종합 <b className="num text-ink">{analysis.overall}</b></span>
       </div>
-      <p className="mt-2 line-clamp-1 text-sm text-ink-muted">{item.address}</p>
+      <p className={`mt-2 text-sm text-ink-muted ${item.title ? "line-clamp-2 font-medium text-ink" : "line-clamp-1"}`}>{item.address}</p>
       <div className="mt-1 flex items-baseline gap-2">
         <Price won={item.minBidPrice} className="text-2xl font-bold text-brand-900" />
         <span className="text-xs text-ink-muted">
@@ -45,7 +48,7 @@ export function ItemCard({ data }: { data: AnalyzedItem }) {
       </ul>
       <div className="mt-3 flex items-center justify-between border-t border-line pt-2 text-xs text-ink-muted">
         <span>{item.failedCount ? `유찰 ${item.failedCount}회` : "신건"}{item.isResale ? " · 재매각" : ""} · 전용 {item.areaM2}㎡</span>
-        <span>매각 {formatDateKo(item.bidDate)}</span>
+        <span>{item.source === "onbid" ? "마감" : "매각"} {formatDateKo(item.bidDate)}</span>
       </div>
       {analysis.risk.findings[0] && (
         <p className="mt-2 line-clamp-1 text-xs text-ink-muted">

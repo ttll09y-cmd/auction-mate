@@ -5,7 +5,7 @@ import { getAnalyzedItem, getItemIds } from "@/lib/data/queries";
 import { calculateCost } from "@/lib/domain/cost";
 import { RISK_LABEL } from "@/lib/domain/risk";
 import { getPriceBand } from "@/lib/domain/price-band";
-import { PRE_BID_BASE } from "@/content/guide";
+import { PRE_BID_BASE, PRE_BID_ONBID } from "@/content/guide";
 import { HIDDEN_DEFECT_NOTE } from "@/lib/domain/failures";
 import { formatDateKo, formatPercent, formatPyeong, formatWon } from "@/lib/format";
 import { RiskBadge } from "@/components/RiskBadge";
@@ -54,17 +54,21 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
     fee: String(item.rights.unpaidMgmtFee ?? 0),
   });
 
+  const isOnbid = item.source === "onbid";
   const rows: [string, string][] = [
-    ["사건번호", item.caseNumber],
-    ["관할 법원", item.court],
-    ["매각기일", formatDateKo(item.bidDate)],
+    [isOnbid ? "물건관리번호" : "사건번호", item.caseNumber],
+    [isOnbid ? "집행기관" : "관할 법원", item.court],
+    ...(item.propertyKind ? ([["재산 유형", item.propertyKind]] as [string, string][]) : []),
+    [isOnbid ? "입찰 마감" : "매각기일", formatDateKo(item.bidDate)],
     ["물건 종류", `${item.type}${item.floor ? ` · ${item.floor}층` : ""}`],
     ["전용면적", `${item.areaM2}㎡ (약 ${formatPyeong(item.areaM2)})`],
     ["준공", item.builtYear ? `${item.builtYear}년` : "—"],
     ["감정가", formatWon(item.appraisalPrice)],
-    ["최저매각가격", `${formatWon(item.minBidPrice)} (${getPriceBand(item.minBidPrice).label})`],
+    [isOnbid ? "최저입찰가" : "최저매각가격", `${formatWon(item.minBidPrice)} (${getPriceBand(item.minBidPrice).label})`],
     ["유찰", item.failedCount ? `${item.failedCount}회${item.isResale ? " · 재매각" : ""}` : "신건"],
-    ["시세(매매/전세)", `${formatWon(item.market.salePrice)} / ${item.market.jeonsePrice ? formatWon(item.market.jeonsePrice) : "—"}`],
+    item.market.source === "appraisal"
+      ? ["시세", "정보 없음 (감정가로 대신 계산)"]
+      : ["시세(매매/전세)", `${formatWon(item.market.salePrice)} / ${item.market.jeonsePrice ? formatWon(item.market.jeonsePrice) : "—"}`],
     ["조정대상지역", item.isRegulatedArea ? "예" : "아니요"],
   ];
 
@@ -77,11 +81,12 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
           <RiskBadge level={risk.level} score={risk.score} long />
           <span className="rounded bg-brand-50 px-1.5 py-0.5 text-xs font-medium text-brand-700">{item.type}</span>
           {item.isSample && <SampleBadge />}
+          {isOnbid && <span className="rounded bg-accent/10 px-1.5 py-0.5 text-xs font-semibold text-accent">온비드 공매</span>}
         </div>
         <h1 className="mt-2 text-xl font-bold">{item.address}</h1>
         <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-2">
           <div>
-            <div className="text-xs text-ink-muted">최저매각가격</div>
+            <div className="text-xs text-ink-muted">{isOnbid ? "최저입찰가" : "최저매각가격"}</div>
             <Price won={item.minBidPrice} className="text-3xl font-bold text-brand-900" />
           </div>
           <div>
@@ -89,7 +94,7 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
             <div className="num text-xl font-bold">{formatPyeong(item.areaM2)} <span className="text-sm font-normal text-ink-muted">{item.areaM2}㎡</span></div>
           </div>
           <div>
-            <div className="text-xs text-ink-muted">시세 대비</div>
+            <div className="text-xs text-ink-muted">{item.market.source === "appraisal" ? "감정가 대비" : "시세 대비"}</div>
             <div className="num text-xl font-bold text-accent">−{formatPercent(analysis.discountRate)}</div>
           </div>
           <div>
@@ -102,6 +107,21 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
           </div>
         </div>
       </header>
+
+      {isOnbid && (
+        <aside className="rounded-2xl border border-accent/30 bg-accent/5 p-5 text-sm leading-relaxed">
+          <h2 className="font-bold text-brand-900">이 물건은 법원 경매가 아니라 &lsquo;공매&rsquo;예요</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>법원에 가지 않고 <b>온비드 사이트에서 인터넷으로 입찰</b>해요. 회원가입과 공동인증서(또는 금융인증서)가 필요해요.</li>
+            <li>보증금은 최저입찰가의 10%를 입찰 마감 전까지 지정 계좌로 내요.</li>
+            <li>압류재산 공매는 <b>인도명령 제도가 없어</b> 점유자가 안 나가면 명도소송을 해야 해요.</li>
+            <li>목록 데이터에는 임차인·유치권 정보가 없어요. 온비드 물건 상세의 재산명세·감정평가서를 꼭 확인하세요.</li>
+          </ul>
+          <a href={item.detailUrl ?? "https://www.onbid.co.kr"} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-lg bg-brand-700 px-4 py-2 font-semibold text-white hover:bg-brand-600">
+            온비드에서 물건관리번호 {item.caseNumber} 찾아보기 ↗
+          </a>
+        </aside>
+      )}
 
       <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
         <div className="space-y-5">
@@ -204,16 +224,18 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
           <section className="rounded-2xl border border-line bg-surface p-5" aria-labelledby="todo-h">
             <h2 id="todo-h" className="text-lg font-bold">입찰 전 해야 할 일</h2>
             <ul className="mt-3 space-y-2 text-sm">
-              {[...PRE_BID_BASE, ...risk.findings.map((f) => f.howToCheck)].map((t, i) => (
+              {[...(isOnbid ? PRE_BID_ONBID : PRE_BID_BASE), ...risk.findings.map((f) => f.howToCheck)].map((t, i) => (
                 <li key={i} className="flex gap-2">
                   <span aria-hidden className="mt-0.5 grid size-4 shrink-0 place-items-center rounded border border-brand-700/40 text-[0.6rem] text-brand-700">{i + 1}</span>
                   <span>{t}</span>
                 </li>
               ))}
             </ul>
-            <Link href="/guide/bid-day" className="mt-4 block text-center text-sm font-semibold text-brand-700 hover:underline">
-              법원 입찰 당일 행동요령 보기 →
-            </Link>
+            {!isOnbid && (
+              <Link href="/guide/bid-day" className="mt-4 block text-center text-sm font-semibold text-brand-700 hover:underline">
+                법원 입찰 당일 행동요령 보기 →
+              </Link>
+            )}
           </section>
         </aside>
       </div>

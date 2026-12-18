@@ -109,3 +109,15 @@ describe("riskLevelOf 경계값", () => {
     expect(riskLevelOf(score)).toBe(level);
   });
 });
+
+describe("공매 규칙", () => {
+  it("권리 미확인 +10, 압류재산 인도명령 없음 +15 → 보통", () => {
+    const r = assessRisk(makeItem({ source: "onbid", rightsUnverified: true, propertyKind: "압류재산" }));
+    expect(r.score).toBe(25);
+    expect(r.level).toBe("mid");
+  });
+  it("국유재산은 인도명령 규칙 없음", () => {
+    const r = assessRisk(makeItem({ source: "onbid", rightsUnverified: true, propertyKind: "국유재산" }));
+    expect(r.score).toBe(10);
+  });
+});

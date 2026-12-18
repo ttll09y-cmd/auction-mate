@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-line bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-6 text-xs leading-relaxed text-ink-muted">
             <p>경매메이트는 공부와 참고를 돕는 서비스예요. 실제 입찰 전에는 매각물건명세서·등기부등본을 직접 확인하고 필요하면 법무사·변호사와 상담하세요.</p>
-            <p className="mt-1">현재 목록의 물건은 기능 시연용 <strong>샘플(가상) 데이터</strong>이며 실제 경매 사건이 아니에요. 세율 기준일 2026-12-18.</p>
+            <p className="mt-1">&lsquo;샘플&rsquo; 표시가 붙은 물건은 기능 시연용 가상 데이터예요. 공매 물건 출처: 한국자산관리공사 온비드(공공데이터포털). 세율 기준일 2026-12-18.</p>
           </div>
         </footer>
       </body>

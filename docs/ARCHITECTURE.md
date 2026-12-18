@@ -18,8 +18,10 @@
 │                                                                      │
 │  lib/data  저장소(Repository) 인터페이스 + queries.ts ("use cache" 로 분석 결과 캐시)                             │
 │   ├─ sample-repo   (기본) data/sample-items.json                    │
+│   ├─ onbid-repo    (키 있을 때) 온비드 공매 실물건 + onbid-map.ts   │
 │   └─ supabase-repo (선택) env 있을 때                                │
 │  lib/sources  외부 API 어댑터 (서버 전용)                            │
+│   ├─ onbid.ts  온비드 부동산 물건목록 (공공데이터포털 15157207)      │
 │   ├─ molit.ts  국토부 아파트 실거래가 (공공데이터포털)               │
 │   └─ naver.ts  네이버 검색 API (뉴스·지역)                           │
 │  content/guide  가이드·용어 콘텐츠 (TS 데이터)                       │

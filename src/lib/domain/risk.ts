@@ -177,6 +177,34 @@ export const RISK_RULES: RiskRule[] = [
   },
 ];
 
+/** 공매(온비드) 물건 전용 규칙 */
+RISK_RULES.push(
+  {
+    id: "rights-unverified",
+    label: "권리관계 미확인",
+    evaluate: (item) =>
+      item.rightsUnverified
+        ? {
+            points: 10,
+            reason: "임차인·유치권 같은 권리 정보가 목록 데이터에 없어 자동으로 확인하지 못했어요. 위험이 없다는 뜻이 아니에요.",
+            howToCheck: "온비드 물건 상세의 '감정평가서·재산명세·임대차 정보'와 등기부등본을 직접 확인하세요.",
+          }
+        : null,
+  },
+  {
+    id: "no-delivery-order",
+    label: "공매: 인도명령 없음",
+    evaluate: (item) =>
+      item.source === "onbid" && (item.propertyKind ?? "").includes("압류")
+        ? {
+            points: 15,
+            reason: "압류재산 공매는 법원 경매와 달리 '인도명령' 제도가 없어요. 사는 사람이 안 나가면 명도소송을 해야 해서 시간과 비용이 더 들어요.",
+            howToCheck: "현장에 점유자가 있는지 확인하고, 있다면 명도 협의 가능성과 소송 비용을 미리 계산하세요.",
+          }
+        : null,
+  },
+);
+
 export const RISK_THRESHOLDS = { mid: 20, high: 45 } as const;
 
 export function riskLevelOf(score: number): RiskLevel {
