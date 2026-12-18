@@ -1,4 +1,5 @@
 import type { AuctionItem } from "./types";
+import { explainFailures } from "./failures";
 
 export type RiskLevel = "low" | "mid" | "high";
 
@@ -146,15 +147,21 @@ export const RISK_RULES: RiskRule[] = [
   },
   {
     id: "many-failures",
-    label: "유찰 3회 이상",
-    evaluate: (item) =>
-      item.failedCount >= 3
-        ? {
-            points: 5,
-            reason: `${item.failedCount}번 유찰됐어요. 값이 싸진 만큼 다른 사람들이 피한 이유가 있는지 확인이 필요해요.`,
-            howToCheck: "현장조사와 인근 중개업소 방문으로 시세·하자를 다시 확인하세요.",
-          }
-        : null,
+    label: "여러 번 유찰",
+    evaluate: (item) => {
+      const n = item.failedCount;
+      if (n < 2) return null;
+      const points = n >= 4 ? 25 : n === 3 ? 20 : 5;
+      const ex = explainFailures(item);
+      const why = ex.reasons.length
+        ? `추정 이유: ${ex.reasons.map((r) => r.title).join(", ")}.`
+        : "서류에 드러난 이유가 없어 숨은 하자(누수·균열 등)나 수요 부족을 의심해 봐야 해요.";
+      return {
+        points,
+        reason: `${n}번 유찰됐어요. 다른 사람들이 계속 입찰하지 않은 데는 이유가 있을 수 있어요. ${why}`,
+        howToCheck: "현장을 직접 보고 중개사무소 2곳 이상에 '이 집이 왜 안 팔리는지' 물어보세요. 관리사무소에 누수·민원 이력도 확인하세요.",
+      };
+    },
   },
   {
     id: "occupant-unknown",

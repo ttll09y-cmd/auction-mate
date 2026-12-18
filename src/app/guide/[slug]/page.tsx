@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDE_STEPS, getGuideStep } from "@/content/guide";
+import { getTerm } from "@/content/glossary";
 
 export function generateStaticParams() {
   return GUIDE_STEPS.map((s) => ({ slug: s.slug }));
@@ -61,6 +62,23 @@ export default async function GuideStepPage({ params }: PageProps<"/guide/[slug]
           <Block title="준비물" icon="🎒" items={step.bring} />
           <Block title="기한" icon="⏰" items={step.deadline} />
           <Block title="드는 돈" icon="💰" items={step.costs} />
+          {step.terms.length > 0 && (
+            <section className="rounded-2xl border border-line bg-surface p-5">
+              <h2 className="flex items-center gap-2 font-bold"><span aria-hidden>📖</span>이 단계에서 알아야 할 용어</h2>
+              <dl className="mt-3 space-y-2.5 text-sm">
+                {step.terms.map((name) => {
+                  const t = getTerm(name);
+                  if (!t) return null;
+                  return (
+                    <div key={name}>
+                      <dt><a href={`/glossary#${encodeURIComponent(name)}`} className="font-semibold text-brand-700 hover:underline">{name}</a></dt>
+                      <dd className="text-ink-muted">{t.meaning}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </section>
+          )}
           {step.links && (
             <section className="rounded-2xl border border-line bg-surface p-5">
               <h2 className="font-bold">바로가기</h2>

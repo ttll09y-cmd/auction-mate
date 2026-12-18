@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { calculateCost } from "@/lib/domain/cost";
+import { loanAdvice } from "@/lib/domain/loan";
 import { PROPERTY_TYPES, HOUSING_TYPES, type PropertyType } from "@/lib/domain/types";
 import { formatPercent, formatPyeong, formatWon } from "@/lib/format";
 
@@ -43,6 +44,9 @@ export function CostCalculator() {
     includeEviction: eviction,
   });
   const isHousing = HOUSING_TYPES.includes(type);
+  const advice = loanAdvice({ price, type, isRegulatedArea: regulated, isFirstHome: firstHome, houseCountAfter: houses });
+  const advisedPct = Math.round((advice.maxLoan / Math.max(1, price)) * 100);
+  const overLimit = c.loan > advice.maxLoan;
 
   const rows: { label: string; value: number; note?: string }[] = [
     { label: "낙찰가", value: price },
@@ -134,6 +138,24 @@ export function CostCalculator() {
               <div className="num font-semibold">{formatWon(c.loan)}</div>
             </div>
           </div>
+        </div>
+        <div className={`rounded-2xl border p-5 ${overLimit ? "border-risk-mid/40 bg-risk-mid-bg" : "border-line bg-surface"}`}>
+          <h2 className="font-bold">대출, 얼마까지 될까요?</h2>
+          <p className="mt-1 text-sm">
+            규제 기준 최대 약 <b className="num">{formatWon(advice.maxLoan)}</b> (낙찰가의 <span className="num">{advisedPct}%</span>)
+          </p>
+          {overLimit && (
+            <p className="mt-2 text-sm font-medium text-risk-mid">
+              ▲ 지금 입력한 대출 {loanPct}%는 규제 기준보다 많아요.{" "}
+              <button type="button" className="underline" onClick={() => setLoanPct(Math.floor(advisedPct / 5) * 5)}>
+                {Math.floor(advisedPct / 5) * 5}%로 맞추기
+              </button>
+            </p>
+          )}
+          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-ink-muted">
+            {advice.notes.map((n) => <li key={n}>· {n}</li>)}
+          </ul>
+          <a href="#lenders" className="mt-3 inline-block text-sm font-semibold text-brand-700 hover:underline">상담할 수 있는 금융권 보기 ↓</a>
         </div>
         <div className="rounded-2xl border border-line bg-surface p-5">
           <h2 className="font-bold">비용 내역</h2>

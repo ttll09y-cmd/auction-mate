@@ -71,6 +71,32 @@ describe("assessRisk", () => {
   });
 });
 
+describe("유찰 횟수", () => {
+  it.each([
+    [1, 0],
+    [2, 5],
+    [3, 20],
+    [4, 25],
+    [6, 25],
+  ])("%i회 유찰 → %i점", (n, pts) => {
+    expect(assessRisk(makeItem({ failedCount: n })).score).toBe(pts);
+  });
+
+  it("3회 이상 유찰은 다른 위험이 없어도 '보통' 이상", () => {
+    expect(assessRisk(makeItem({ failedCount: 3 })).level).toBe("mid");
+  });
+
+  it("이유가 없으면 숨은 하자를 의심하라고 알려준다", () => {
+    const f = assessRisk(makeItem({ failedCount: 3 })).findings[0];
+    expect(f.reason).toContain("숨은 하자");
+  });
+
+  it("관리비 체납이 있으면 추정 이유에 포함", () => {
+    const f = assessRisk(makeItem({ failedCount: 3, rights: { unpaidMgmtFee: 5_000_000 } })).findings.find((x) => x.id === "many-failures");
+    expect(f?.reason).toContain("관리비 체납");
+  });
+});
+
 describe("riskLevelOf 경계값", () => {
   it.each([
     [0, "low"],

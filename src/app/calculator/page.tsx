@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CostCalculator } from "@/components/CostCalculator";
 import { Disclaimer } from "@/components/Disclaimer";
+import { LenderGuide } from "@/components/LenderGuide";
 
 export const metadata: Metadata = { title: "경매 비용 계산기" };
 
@@ -15,6 +16,7 @@ export default function CalculatorPage() {
       <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-surface" />}>
         <CostCalculator />
       </Suspense>
+      <LenderGuide />
       <Disclaimer />
     </div>
   );

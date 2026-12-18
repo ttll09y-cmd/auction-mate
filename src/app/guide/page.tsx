@@ -12,6 +12,9 @@ export default function GuidePage() {
         <p className="mt-2 text-sm text-ink-muted">
           단계마다 <b>어디에 가서</b>, <b>무엇을 들고</b>, <b>언제까지</b>, <b>얼마를</b> 내야 하는지 정리했어요. 순서대로 따라 하세요.
         </p>
+        <Link href="/glossary" className="mt-3 inline-block rounded-lg bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-100">
+          📖 모르는 단어가 나오면? 경매 용어 가이드 (67개) →
+        </Link>
       </header>
 
       <ol className="relative space-y-3 before:absolute before:top-4 before:bottom-4 before:left-[19px] before:w-px before:bg-brand-100">

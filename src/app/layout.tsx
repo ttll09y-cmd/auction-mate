@@ -13,7 +13,7 @@ const NAV = [
   { href: "/", label: "물건 찾기", short: "물건" },
   { href: "/guide", label: "경매 가이드", short: "가이드" },
   { href: "/calculator", label: "비용 계산기", short: "계산기" },
-  { href: "/glossary", label: "용어사전", short: "용어" },
+  { href: "/glossary", label: "용어 가이드", short: "용어" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

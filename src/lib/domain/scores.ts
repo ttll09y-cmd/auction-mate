@@ -1,5 +1,6 @@
 import type { AuctionItem } from "./types";
 import { assessRisk, type RiskResult } from "./risk";
+import { explainFailures, type FailureExplanation } from "./failures";
 
 export interface MetricScore {
   id: "discount" | "school" | "station" | "jeonse" | "redevelopment";
@@ -12,6 +13,7 @@ export interface MetricScore {
 
 export interface ItemAnalysis {
   risk: RiskResult;
+  failures: FailureExplanation;
   metrics: MetricScore[];
   discountRate: number;
   jeonseRatio: number | null;
@@ -123,5 +125,5 @@ export function analyzeItem(item: AuctionItem, now: Date = new Date()): ItemAnal
   const attractiveness = wSum ? clamp(sSum / wSum) : 0;
   const overall = clamp(attractiveness * (1 - risk.score / 100));
 
-  return { risk, metrics, discountRate, jeonseRatio, attractiveness, overall };
+  return { risk, failures: explainFailures(item, now), metrics, discountRate, jeonseRatio, attractiveness, overall };
 }

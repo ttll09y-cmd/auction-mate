@@ -84,7 +84,8 @@ for (let i = 1; i <= 48; i++) {
     bidDate: bid,
     failedCount,
     isResale: rnd() < 0.06,
-    isRegulatedArea: r.regulated && ["강남구", "송파구"].includes(sigungu),
+    // 2025-10-15 대책: 서울 전역 + 경기 12곳(분당구·영통구·수지구 등) 규제지역
+    isRegulatedArea: r.sido === "서울" || ["성남시 분당구", "수원시 영통구", "용인시 수지구"].includes(sigungu),
     market: {
       salePrice: sale,
       jeonsePrice: hasJeonse ? roundTo(sale * between(0.45, 0.8), 1_000_000) : undefined,

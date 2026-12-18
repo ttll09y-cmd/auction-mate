@@ -14,6 +14,8 @@ export interface GuideStep {
   costs: string[];
   mistakes: string[];
   links?: { label: string; href: string }[];
+  /** 이 단계에서 알아야 할 용어 (glossary.ts 의 term) */
+  terms: string[];
 }
 
 export const GUIDE_STEPS: GuideStep[] = [
@@ -37,7 +39,8 @@ export const GUIDE_STEPS: GuideStep[] = [
       "대출이 될 거라 믿고 입찰했다가 한도가 안 나와 잔금을 못 내 보증금을 잃는 경우",
       "취득세 중과(2주택 이상)를 계산에 넣지 않는 경우",
     ],
-    links: [{ label: "비용 계산기", href: "/calculator" }],
+    links: [{ label: "비용 계산기", href: "/calculator" }, { label: "잔금 대출 금융권 안내", href: "/calculator#lenders" }],
+    terms: ["경락잔금대출", "LTV", "DSR", "방공제", "생애최초", "조정대상지역", "취득세"],
   },
   {
     slug: "search",
@@ -56,6 +59,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     costs: ["법원경매정보 열람은 무료예요."],
     mistakes: ["감정가를 시세로 착각하는 경우 — 감정가는 몇 달 전 기준이라 실제 시세와 다를 수 있어요."],
     links: [{ label: "법원경매정보", href: "https://www.courtauction.go.kr" }],
+    terms: ["사건번호", "물건번호", "감정가", "최저매각가격", "유찰", "신건", "매각물건명세서", "감정평가서", "현황조사서"],
   },
   {
     slug: "rights",
@@ -82,6 +86,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       { label: "인터넷등기소", href: "https://www.iros.go.kr" },
       { label: "정부24 건축물대장", href: "https://www.gov.kr" },
     ],
+    terms: ["등기부등본", "말소기준권리", "인수", "소멸", "대항력", "확정일자", "우선변제권", "최우선변제", "배당요구종기", "유치권", "법정지상권", "가처분", "가등기", "임차권등기명령"],
   },
   {
     slug: "site-visit",
@@ -104,6 +109,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       "호가(부르는 값)를 시세로 믿는 경우 — 실거래가를 기준으로 삼으세요.",
     ],
     links: [{ label: "국토부 실거래가", href: "https://rt.molit.go.kr" }],
+    terms: ["전세가율", "위반건축물", "이행강제금"],
   },
   {
     slug: "bid-day",
@@ -135,6 +141,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       "물건번호가 여러 개인 사건에서 물건번호를 비워 두는 경우 — 무효예요.",
       "분위기에 휩쓸려 미리 정한 가격보다 높게 쓰는 경우",
     ],
+    terms: ["기일입찰", "입찰표", "매수신청보증금", "개찰", "최고가매수신고인", "차순위매수신고", "집행관"],
   },
   {
     slug: "after-win",
@@ -150,6 +157,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       "잔금을 내는 순간 소유권이 내 것이 돼요. 이때부터 명도(인도명령)를 신청할 수 있어요.",
     ],
     bring: ["신분증", "도장", "낙찰 영수증", "대출 서류(은행 안내)"],
+    links: [{ label: "잔금 대출 금융권 안내", href: "/calculator#lenders" }],
     deadline: [
       "매각허가결정: 낙찰 후 약 7일",
       "매각허가 확정: 결정 후 약 7일",
@@ -160,6 +168,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       "기한을 넘기면 보증금이 몰수될 수 있어요. 재매각 기일 3일 전까지는 지연이자를 붙여 낼 수 있지만, 기대하지 마세요.",
       "대출 승인을 낙찰 후에야 알아보는 경우",
     ],
+    terms: ["매각결정기일", "대금지급기한", "법원보관금", "재매각", "경락잔금대출", "대출모집인"],
   },
   {
     slug: "registration",
@@ -183,6 +192,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     ],
     mistakes: ["생애최초 감면 대상인데 신청하지 않는 경우 — 최대 200만 원까지 줄어요."],
     links: [{ label: "위택스", href: "https://www.wetax.go.kr" }],
+    terms: ["촉탁등기", "말소등기", "취득세", "국민주택채권", "법무사", "생애최초"],
   },
   {
     slug: "eviction",
@@ -210,6 +220,7 @@ export const GUIDE_STEPS: GuideStep[] = [
       "점유자 동의 없이 문을 따고 들어가는 경우 — 주거침입 등 형사 문제가 될 수 있어요.",
       "명도확인서를 이사 전에 먼저 써 주는 경우",
     ],
+    terms: ["명도", "인도명령", "명도확인서", "명도소송", "강제집행", "배당"],
   },
 ];
 

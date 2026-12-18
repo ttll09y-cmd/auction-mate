@@ -64,6 +64,28 @@ export const TAX_RULES_2026 = {
 
   /** 경락잔금대출 가정 비율 (낙찰가 대비) */
   defaultLoanRatio: 0.6,
+
+  /**
+   * 주택담보대출 규제 (경락잔금대출에도 적용)
+   * 출처: 금융위원회 6·27 가계부채 관리방안(2025), 10·15 주택시장 안정화 대책(2025) — https://www.korea.kr
+   *       한국경제 경락잔금대출 칼럼(2026-09-11) https://www.hankyung.com/article/202609119384O (기준일 2026-12-18)
+   */
+  loan: {
+    regulatedLtv: 0.4,
+    regulatedFirstHomeLtv: 0.7,
+    nonRegulatedLtv: 0.7,
+    nonRegulatedFirstHomeLtv: 0.8,
+    /** 비주택(오피스텔·상가·토지)은 LTV 규제 대신 금융사 심사 — 관행상 상한 근사 */
+    nonHousingTypicalMax: 0.7,
+    /** 수도권·규제지역 주택구입 주담대 최대 한도 (주택가격 구간별) */
+    regulatedCaps: [
+      { priceUpTo: 1_500_000_000, cap: 600_000_000 },
+      { priceUpTo: 2_500_000_000, cap: 400_000_000 },
+      { priceUpTo: Infinity, cap: 200_000_000 },
+    ],
+    dsrBank: 0.4,
+    dsrNonBank: 0.5,
+  },
 } as const;
 
 export type TaxRules = typeof TAX_RULES_2026;

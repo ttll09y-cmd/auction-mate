@@ -27,6 +27,9 @@ export default async function HomePage() {
           <Link href="/calculator" className="rounded-lg px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/40 hover:bg-white/10">
             필요한 돈 계산하기
           </Link>
+          <Link href="/glossary" className="rounded-lg px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/40 hover:bg-white/10">
+            경매 용어 가이드
+          </Link>
         </div>
       </section>
 

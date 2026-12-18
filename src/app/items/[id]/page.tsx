@@ -6,6 +6,7 @@ import { calculateCost } from "@/lib/domain/cost";
 import { RISK_LABEL } from "@/lib/domain/risk";
 import { getPriceBand } from "@/lib/domain/price-band";
 import { PRE_BID_BASE } from "@/content/guide";
+import { HIDDEN_DEFECT_NOTE } from "@/lib/domain/failures";
 import { formatDateKo, formatPercent, formatPyeong, formatWon } from "@/lib/format";
 import { RiskBadge } from "@/components/RiskBadge";
 import { SampleBadge } from "@/components/SampleBadge";
@@ -30,6 +31,7 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
   if (!data) notFound();
   const { item, analysis } = data;
   const { risk } = analysis;
+  const { failures } = analysis;
   const cost = calculateCost({
     price: item.minBidPrice,
     minBidPrice: item.minBidPrice,
@@ -126,6 +128,25 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
               </ol>
             )}
           </section>
+
+          {failures.failedCount >= 2 && (
+            <section className="rounded-2xl border border-risk-mid/30 bg-risk-mid-bg/50 p-5" aria-labelledby="fail-h">
+              <h2 id="fail-h" className="text-lg font-bold">왜 {failures.failedCount}번이나 유찰됐을까요?</h2>
+              <p className="mt-1 text-xs text-ink-muted">물건 정보로 추정한 이유예요. 실제 이유는 현장과 서류로 꼭 확인하세요.</p>
+              {failures.unexplained ? (
+                <p className="mt-3 rounded-lg bg-surface p-3 text-sm">{HIDDEN_DEFECT_NOTE}</p>
+              ) : (
+                <ul className="mt-3 space-y-2">
+                  {failures.reasons.map((r) => (
+                    <li key={r.title} className="rounded-lg bg-surface p-3 text-sm">
+                      <b>{r.title}</b>
+                      <p className="mt-0.5 text-ink-muted">{r.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
 
           <section className="rounded-2xl border border-line bg-surface p-5" aria-labelledby="our-h">
             <h2 id="our-h" className="text-lg font-bold">경매메이트 분석</h2>

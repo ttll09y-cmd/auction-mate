@@ -205,7 +205,7 @@
     "bidDate": "2027-01-12",
     "failedCount": 0,
     "isResale": true,
-    "isRegulatedArea": false,
+    "isRegulatedArea": true,
     "market": {
       "salePrice": 1470000000,
       "source": "sample"
@@ -340,7 +340,7 @@
     "bidDate": "2027-03-02",
     "failedCount": 2,
     "isResale": true,
-    "isRegulatedArea": false,
+    "isRegulatedArea": true,
     "market": {
       "salePrice": 379000000,
       "source": "sample"
@@ -871,7 +871,7 @@
     "bidDate": "2027-03-03",
     "failedCount": 2,
     "isResale": false,
-    "isRegulatedArea": false,
+    "isRegulatedArea": true,
     "market": {
       "salePrice": 1066000000,
       "jeonsePrice": 693000000,
@@ -1618,7 +1618,7 @@
     "bidDate": "2027-01-23",
     "failedCount": 1,
     "isResale": false,
-    "isRegulatedArea": false,
+    "isRegulatedArea": true,
     "market": {
       "salePrice": 1440000000,
       "jeonsePrice": 822000000,
