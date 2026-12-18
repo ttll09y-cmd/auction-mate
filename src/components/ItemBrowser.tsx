@@ -7,6 +7,7 @@ import { PRICE_BANDS, isPriceBandId } from "@/lib/domain/price-band";
 import { PROPERTY_TYPES, type PropertyType } from "@/lib/domain/types";
 import type { RiskLevel } from "@/lib/domain/risk";
 import { ItemCard } from "./ItemCard";
+import { RegionSearch } from "./RegionSearch";
 
 const RISKS: { id: RiskLevel; label: string }[] = [
   { id: "low", label: "낮음 (초보 추천)" },
@@ -21,7 +22,7 @@ function readFilter(sp: URLSearchParams): ItemFilter {
   const sort = sp.get("sort");
   return {
     band: isPriceBandId(band) ? band : undefined,
-    sido: sp.get("sido") || undefined,
+    region: sp.get("region") || sp.get("sido") || undefined,
     type: PROPERTY_TYPES.includes(type as PropertyType) ? (type as PropertyType) : undefined,
     risk: RISKS.some((r) => r.id === risk) ? (risk as RiskLevel) : undefined,
     sort: SORT_OPTIONS.some((s) => s.id === sort) ? (sort as SortKey) : "risk",
@@ -29,18 +30,19 @@ function readFilter(sp: URLSearchParams): ItemFilter {
 }
 
 const selectCls =
-  "h-9 rounded-lg border border-line bg-surface px-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand-700";
+  "h-10 min-w-0 rounded-lg border border-line bg-surface px-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-brand-700";
 
 export function ItemBrowser({ items }: { items: AnalyzedItem[] }) {
   const sp = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const filter = readFilter(new URLSearchParams(sp.toString()));
-  const sidos = useMemo(() => [...new Set(items.map((i) => i.item.sido))].sort((a, b) => a.localeCompare(b, "ko")), [items]);
-  const result = useMemo(() => filterAndSort(items, filter), [items, filter.band, filter.sido, filter.type, filter.risk, filter.sort]); // eslint-disable-line react-hooks/exhaustive-deps
+  const regions = useMemo(() => items.map((i) => ({ sido: i.item.sido, sigungu: i.item.sigungu })), [items]);
+  const result = useMemo(() => filterAndSort(items, filter), [items, filter.band, filter.region, filter.type, filter.risk, filter.sort]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function update(key: keyof ItemFilter, value: string | undefined) {
     const next = new URLSearchParams(sp.toString());
+    if (key === "region") next.delete("sido");
     if (value) next.set(key, value);
     else next.delete(key);
     const qs = next.toString();
@@ -68,13 +70,10 @@ export function ItemBrowser({ items }: { items: AnalyzedItem[] }) {
             );
           })}
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          <select aria-label="지역" className={selectCls} value={filter.sido ?? ""} onChange={(e) => update("sido", e.target.value || undefined)}>
-            <option value="">전국</option>
-            {sidos.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
+        <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-[minmax(16rem,1fr)_auto_auto_auto]">
+          <div className="col-span-3 sm:col-span-1">
+            <RegionSearch value={filter.region} regions={regions} onChange={(v) => update("region", v)} />
+          </div>
           <select aria-label="물건 종류" className={selectCls} value={filter.type ?? ""} onChange={(e) => update("type", e.target.value || undefined)}>
             <option value="">모든 종류</option>
             {PROPERTY_TYPES.map((t) => (
@@ -96,11 +95,12 @@ export function ItemBrowser({ items }: { items: AnalyzedItem[] }) {
       </div>
 
       <h2 id="list-title" className="mt-4 text-sm text-ink-muted">
+        {filter.region && <><b className="text-ink">{filter.region}</b> 지역 · </>}
         조건에 맞는 물건 <b className="num text-ink">{result.length}</b>건
       </h2>
       {result.length === 0 ? (
         <p className="mt-6 rounded-xl border border-dashed border-line bg-surface p-8 text-center text-sm text-ink-muted">
-          조건에 맞는 물건이 없어요. 가격대나 지역을 넓혀 보세요.
+          조건에 맞는 물건이 없어요. 가격대를 바꾸거나 지역 검색을 지워 보세요.
         </p>
       ) : (
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -61,6 +61,6 @@ describe("filterAndSort", () => {
     expect(filterAndSort(list, { band: "A" }).map((x) => x.item.id)).toEqual(["b", "a"]);
   });
   it("지역 필터", () => {
-    expect(filterAndSort(list, { sido: "부산" }).map((x) => x.item.id)).toEqual(["c"]);
+    expect(filterAndSort(list, { region: "부산광역시" }).map((x) => x.item.id)).toEqual(["c"]);
   });
 });

@@ -30,3 +30,14 @@ export function formatDateKo(ymd: string): string {
   const dow = "일월화수목금토"[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
   return `${y}.${m}.${d} (${dow})`;
 }
+
+/** 1평 = 3.3058㎡ */
+export const M2_PER_PYEONG = 3.3058;
+
+export const toPyeong = (m2: number) => m2 / M2_PER_PYEONG;
+
+/** "25.4평" (10평 미만은 소수 1자리, 100평 이상은 정수) */
+export function formatPyeong(m2: number): string {
+  const p = toPyeong(m2);
+  return `${p >= 100 ? Math.round(p).toLocaleString("ko-KR") : p.toFixed(1)}평`;
+}

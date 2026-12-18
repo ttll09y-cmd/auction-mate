@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { AnalyzedItem } from "@/lib/domain/filter";
-import { formatDateKo, formatPercent } from "@/lib/format";
+import { formatDateKo, formatPercent, formatPyeong } from "@/lib/format";
 import { RiskBadge } from "./RiskBadge";
 import { SampleBadge } from "./SampleBadge";
 import { Price } from "./Price";
@@ -18,6 +18,7 @@ export function ItemCard({ data }: { data: AnalyzedItem }) {
       <div className="flex flex-wrap items-center gap-1.5">
         <RiskBadge level={analysis.risk.level} score={analysis.risk.score} />
         <span className="rounded bg-brand-50 px-1.5 py-0.5 text-[0.7rem] font-medium text-brand-700">{item.type}</span>
+        <span className="num rounded bg-slate-100 px-1.5 py-0.5 text-[0.7rem] font-semibold text-ink">{formatPyeong(item.areaM2)}</span>
         {item.isSample && <SampleBadge />}
         <span className="ml-auto text-xs text-ink-muted">종합 <b className="num text-ink">{analysis.overall}</b></span>
       </div>
@@ -43,7 +44,7 @@ export function ItemCard({ data }: { data: AnalyzedItem }) {
         </li>
       </ul>
       <div className="mt-3 flex items-center justify-between border-t border-line pt-2 text-xs text-ink-muted">
-        <span>{item.failedCount ? `유찰 ${item.failedCount}회` : "신건"}{item.isResale ? " · 재매각" : ""} · {item.areaM2}㎡</span>
+        <span>{item.failedCount ? `유찰 ${item.failedCount}회` : "신건"}{item.isResale ? " · 재매각" : ""} · 전용 {item.areaM2}㎡</span>
         <span>매각 {formatDateKo(item.bidDate)}</span>
       </div>
       {analysis.risk.findings[0] && (

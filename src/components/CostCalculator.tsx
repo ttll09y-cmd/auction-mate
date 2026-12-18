@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { calculateCost } from "@/lib/domain/cost";
 import { PROPERTY_TYPES, HOUSING_TYPES, type PropertyType } from "@/lib/domain/types";
-import { formatPercent, formatWon } from "@/lib/format";
+import { formatPercent, formatPyeong, formatWon } from "@/lib/format";
 
 const inputCls =
   "h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm focus-visible:outline-2 focus-visible:outline-brand-700";
@@ -80,6 +80,7 @@ export function CostCalculator() {
           <label className="block text-sm">
             <span className="font-medium">전용면적 (㎡)</span>
             <input type="number" inputMode="decimal" min={0} className={`${inputCls} num mt-1`} value={area} onChange={(e) => setArea(Number(e.target.value) || 0)} />
+            <span className="mt-1 block text-xs text-ink-muted">= 약 {formatPyeong(area)}</span>
           </label>
         </div>
         {isHousing && (

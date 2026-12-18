@@ -2,6 +2,7 @@ import type { AuctionItem, PropertyType } from "./types";
 import { getPriceBand, type PriceBandId } from "./price-band";
 import { analyzeItem, type ItemAnalysis } from "./scores";
 import type { RiskLevel } from "./risk";
+import { matchesRegion } from "./region";
 
 export type SortKey = "risk" | "overall" | "discount" | "price" | "date";
 
@@ -15,7 +16,8 @@ export const SORT_OPTIONS: { id: SortKey; label: string }[] = [
 
 export interface ItemFilter {
   band?: PriceBandId;
-  sido?: string;
+  /** 지역 검색어 (예: "서울 강남", "해운대") */
+  region?: string;
   type?: PropertyType;
   risk?: RiskLevel;
   sort?: SortKey;
@@ -33,7 +35,7 @@ export function analyzeAll(items: AuctionItem[], now?: Date): AnalyzedItem[] {
 export function filterAndSort(list: AnalyzedItem[], f: ItemFilter): AnalyzedItem[] {
   const out = list.filter(({ item, analysis }) => {
     if (f.band && getPriceBand(item.minBidPrice).id !== f.band) return false;
-    if (f.sido && item.sido !== f.sido) return false;
+    if (!matchesRegion(item, f.region)) return false;
     if (f.type && item.type !== f.type) return false;
     if (f.risk && analysis.risk.level !== f.risk) return false;
     return true;

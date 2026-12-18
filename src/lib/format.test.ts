@@ -17,3 +17,12 @@ describe("format", () => {
     expect(formatDateKo("2027-01-20")).toBe("2027.1.20 (수)");
   });
 });
+
+import { formatPyeong } from "./format";
+describe("formatPyeong", () => {
+  it("84㎡ → 25.4평, 1192.8㎡ → 361평", () => {
+    expect(formatPyeong(84)).toBe("25.4평");
+    expect(formatPyeong(59)).toBe("17.8평");
+    expect(formatPyeong(1192.8)).toBe("361평");
+  });
+});

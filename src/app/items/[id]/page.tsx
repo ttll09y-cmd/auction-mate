@@ -6,7 +6,7 @@ import { calculateCost } from "@/lib/domain/cost";
 import { RISK_LABEL } from "@/lib/domain/risk";
 import { getPriceBand } from "@/lib/domain/price-band";
 import { PRE_BID_BASE } from "@/content/guide";
-import { formatDateKo, formatPercent, formatWon } from "@/lib/format";
+import { formatDateKo, formatPercent, formatPyeong, formatWon } from "@/lib/format";
 import { RiskBadge } from "@/components/RiskBadge";
 import { SampleBadge } from "@/components/SampleBadge";
 import { ScoreBar } from "@/components/ScoreBar";
@@ -57,7 +57,7 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
     ["관할 법원", item.court],
     ["매각기일", formatDateKo(item.bidDate)],
     ["물건 종류", `${item.type}${item.floor ? ` · ${item.floor}층` : ""}`],
-    ["전용면적", `${item.areaM2}㎡ (약 ${(item.areaM2 / 3.3058).toFixed(1)}평)`],
+    ["전용면적", `${item.areaM2}㎡ (약 ${formatPyeong(item.areaM2)})`],
     ["준공", item.builtYear ? `${item.builtYear}년` : "—"],
     ["감정가", formatWon(item.appraisalPrice)],
     ["최저매각가격", `${formatWon(item.minBidPrice)} (${getPriceBand(item.minBidPrice).label})`],
@@ -81,6 +81,10 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
           <div>
             <div className="text-xs text-ink-muted">최저매각가격</div>
             <Price won={item.minBidPrice} className="text-3xl font-bold text-brand-900" />
+          </div>
+          <div>
+            <div className="text-xs text-ink-muted">전용면적</div>
+            <div className="num text-xl font-bold">{formatPyeong(item.areaM2)} <span className="text-sm font-normal text-ink-muted">{item.areaM2}㎡</span></div>
           </div>
           <div>
             <div className="text-xs text-ink-muted">시세 대비</div>
